@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse Korea · The Schneider Team</title>
+  <meta name="description" content="The Schneider Team의 프리미엄 한인 부동산 정보 웹사이트 리디자인 콘셉트" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --ivory:#F7F5EF;
+      --ivory-2:#EFECE3;
+      --navy:#12365B;
+      --navy-2:#0D2A49;
+      --blue:#1769BA;
+      --blue-2:#2C86DE;
+      --charcoal:#202020;
+      --muted:#767676;
+      --line:rgba(32,32,32,.16);
+      --white:#fff;
+      --shadow:0 28px 70px rgba(18,54,91,.18);
+      --soft-shadow:0 14px 34px rgba(20,20,20,.09);
+      --serif:'Noto Serif KR',serif;
+      --sans:'Noto Sans KR',sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:var(--ivory);
+      color:var(--charcoal);
+      word-break:keep-all;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1440px,calc(100% - 64px));margin:0 auto}
+    .section{padding:118px 0}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:12px;
+      font-weight:800;
+      color:var(--blue);
+    }
+    .eyebrow:before{
+      content:"";
+      width:34px;
+      height:1px;
+      background:var(--blue);
+      display:inline-block;
+    }
+    .display{
+      font-family:var(--serif);
+      font-size:clamp(42px,6vw,92px);
+      line-height:1.02;
+      letter-spacing:-.055em;
+      margin:16px 0 0;
+    }
+    .section-title{
+      font-family:var(--serif);
+      font-size:clamp(34px,4.2vw,64px);
+      line-height:1.08;
+      letter-spacing:-.055em;
+      margin:14px 0 0;
+    }
+    .muted{color:var(--muted)}
+    .btn{
+      border:1px solid rgba(32,32,32,.22);
+      background:transparent;
+      color:var(--charcoal);
+      height:48px;
+      padding:0 22px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:800;
+      font-size:14px;
+      transition:.35s var(--ease);
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform:translateY(-2px);
+      border-color:var(--blue);
+      color:var(--blue);
+      box-shadow:0 12px 24px rgba(23,105,186,.12);
+    }
+    .btn.primary{
+      background:var(--blue);
+      color:white;
+      border-color:var(--blue);
+      box-shadow:0 12px 28px rgba(23,105,186,.25);
+    }
+    .btn.primary:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+    .btn.light{
+      color:#fff;
+      border-color:rgba(255,255,255,.38);
+    }
+    .btn.light:hover{background:#fff;color:var(--navy)}
+    .logo{
+      width:82px;
+      height:82px;
+      background:var(--blue);
+      color:white;
+      display:grid;
+      place-items:center;
+      text-align:left;
+      font-weight:900;
+      font-size:10px;
+      line-height:1.02;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      padding:13px;
+      flex:0 0 auto;
+    }
+
+    /* Header */
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(247,245,239,.92);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar{
+      height:34px;
+      border-bottom:1px solid rgba(32,32,32,.08);
+      font-size:12px;
+      letter-spacing:.08em;
+      color:#6c6c6c;
+    }
+    .topbar .container{
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .header-main{
+      height:84px;
+    }
+    .header-main .container{
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      min-width:224px;
+    }
+    .brand-meta{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .brand-meta strong{
+      font-family:var(--serif);
+      font-size:20px;
+      letter-spacing:-.04em;
+    }
+    .brand-meta span{
+      font-size:11px;
+      color:var(--muted);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+    .main-nav{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      font-size:15px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .main-nav a{
+      position:relative;
+      padding:30px 0;
+      color:#242424;
+    }
+    .main-nav a:after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:24px;
+      height:2px;
+      background:var(--blue);
+      transform:scaleX(0);
+      transform-origin:right;
+      transition:.32s var(--ease);
+    }
+    .main-nav a:hover:after,.main-nav a.active:after{
+      transform:scaleX(1);
+      transform-origin:left;
+    }
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .contact-mini{
+      font-weight:900;
+      color:var(--navy);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .icon-btn{
+      width:44px;
+      height:44px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:transparent;
+      display:grid;
+      place-items:center;
+      transition:.3s var(--ease);
+      color:var(--charcoal);
+    }
+    .icon-btn:hover{background:var(--navy);color:white;border-color:var(--navy)}
+    .hamburger{display:none}
+
+    /* Search */
+    .search-overlay{
+      position:fixed;
+      inset:0;
+      z-index:2000;
+      background:rgba(18,54,91,.92);
+      color:white;
+      display:none;
+      align-items:flex-start;
+      justify-content:center;
+      padding:110px 24px;
+    }
+    .search-overlay.open{display:flex}
+    .search-box{
+      width:min(860px,100%);
+      position:relative;
+    }
+    .search-box h2{
+      font-family:var(--serif);
+      font-size:clamp(36px,6vw,72px);
+      letter-spacing:-.055em;
+      margin:0 0 28px;
+    }
+    .search-input-wrap{
+      display:flex;
+      border-bottom:2px solid rgba(255,255,255,.6);
+      gap:14px;
+      align-items:center;
+    }
+    .search-input-wrap input{
+      flex:1;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:white;
+      padding:22px 0;
+      font-size:24px;
+    }
+    .search-input-wrap input::placeholder{color:rgba(255,255,255,.55)}
+    .search-results{
+      display:grid;
+      gap:10px;
+      margin-top:28px;
+    }
+    .search-result{
+      padding:18px 0;
+      border-bottom:1px solid rgba(255,255,255,.15);
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      color:rgba(255,255,255,.9);
+    }
+    .close-search{
+      position:fixed;
+      right:34px;
+      top:30px;
+      color:white;
+      border-color:rgba(255,255,255,.35);
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      padding:30px 0 72px;
+      border-bottom:1px solid var(--line);
+      overflow:hidden;
+    }
+    .newspaper-top{
+      border-top:3px double var(--charcoal);
+      border-bottom:1px solid var(--line);
+      padding:17px 0;
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:20px;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.18em;
+      color:#6c6c6c;
+      text-transform:uppercase;
+    }
+    .newspaper-top span:nth-child(2){color:var(--navy)}
+    .newspaper-top span:last-child{text-align:right}
+    .masthead{
+      padding:18px 0 24px;
+      text-align:center;
+      border-bottom:1px solid rgba(32,32,32,.48);
+    }
+    .masthead h1{
+      font-family:var(--serif);
+      font-size:clamp(70px,13vw,168px);
+      letter-spacing:-.105em;
+      line-height:.94;
+      margin:0;
+      font-weight:900;
+    }
+    .masthead-info{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:18px;
+      padding:16px 0 24px;
+      font-size:14px;
+      color:#666;
+      border-bottom:1px solid rgba(32,32,32,.12);
+    }
+    .masthead-info span:nth-child(2){text-align:center}
+    .masthead-info span:nth-child(3){text-align:right}
+
+    .hero-stage{
+      position:relative;
+      min-height:510px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-top:14px;
+    }
+    .coverflow{
+      width:100%;
+      height:430px;
+      position:relative;
+      perspective:1400px;
+      user-select:none;
+    }
+    .issue-cover{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:286px;
+      height:370px;
+      transform-style:preserve-3d;
+      transform:translate(-50%,-50%);
+      transition:transform .72s var(--ease), opacity .72s var(--ease), filter .72s var(--ease);
+      border:10px solid #fff;
+      box-shadow:0 30px 70px rgba(18,54,91,.22), 0 3px 8px rgba(0,0,0,.12);
+      overflow:hidden;
+      background:#ddd;
+      cursor:pointer;
+    }
+    .issue-cover:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%,rgba(0,0,0,.05));
+      z-index:2;
+      pointer-events:none;
+    }
+    .issue-inner{
+      height:100%;
+      color:white;
+      padding:18px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .issue-label{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      font-weight:900;
+    }
+    .issue-label small{
+      background:#ffe800;
+      color:#1d1d1d;
+      padding:3px 8px;
+      font-size:9px;
+      letter-spacing:.08em;
+    }
+    .issue-no{
+      font-family:var(--serif);
+      font-size:82px;
+      line-height:.75;
+      font-weight:400;
+    }
+    .issue-title{
+      font-family:var(--serif);
+      font-size:33px;
+      line-height:1.08;
+      letter-spacing:-.06em;
+      font-weight:900;
+      text-shadow:0 2px 8px rgba(0,0,0,.18);
+    }
+    .issue-title em{
+      font-style:normal;
+      display:block;
+      font-size:16px;
+      font-family:var(--sans);
+      letter-spacing:-.02em;
+      margin-bottom:6px;
+    }
+    .issue-bottom{
+      background:rgba(255,255,255,.92);
+      color:#222;
+      padding:14px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      font-size:10px;
+      font-weight:800;
+    }
+    .issue-bottom b{
+      display:block;
+      font-size:20px;
+      font-family:var(--serif);
+      color:#3a3a3a;
+    }
+    .issue-cover.active{z-index:20}
+    .hero-controls{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:28px;
+      margin-top:8px;
+    }
+    .now-reading .label{
+      letter-spacing:.22em;
+      color:#777;
+      font-size:12px;
+      font-weight:900;
+    }
+    .now-reading strong{
+      font-family:var(--serif);
+      font-size:42px;
+      line-height:1;
+    }
+    .slider-actions{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+    .round-btn{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      border:1px solid rgba(32,32,32,.34);
+      background:transparent;
+      display:grid;
+      place-items:center;
+      transition:.32s var(--ease);
+    }
+    .round-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .progress-wrap{
+      justify-self:end;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      min-width:330px;
+    }
+    .progress-line{
+      height:2px;
+      flex:1;
+      background:rgba(32,32,32,.13);
+      position:relative;
+      overflow:hidden;
+    }
+    .progress-line i{
+      position:absolute;
+      left:0;
+      top:0;
+      bottom:0;
+      background:var(--blue);
+      width:14%;
+      transition:.5s var(--ease);
+    }
+    .issue-count{
+      font-size:13px;
+      letter-spacing:.18em;
+      font-weight:900;
+      color:#777;
+      white-space:nowrap;
+    }
+
+    /* Flipbook modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:2100;
+      background:rgba(12,28,46,.86);
+      backdrop-filter:blur(10px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+    .modal.open{display:flex}
+    .flipbook{
+      width:min(1060px,100%);
+      background:var(--ivory);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 40px 100px rgba(0,0,0,.35);
+    }
+    .flipbook-head{
+      padding:18px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid var(--line);
+      gap:16px;
+    }
+    .flipbook-head strong{
+      font-family:var(--serif);
+      font-size:25px;
+      letter-spacing:-.05em;
+    }
+    .flip-pages{
+      padding:32px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      min-height:540px;
+      background:linear-gradient(90deg,#ede9df,#fff 49%,#e5e0d4 50%,#fff 51%,#ede9df);
+    }
+    .page{
+      background:#fff;
+      padding:28px;
+      box-shadow:0 18px 32px rgba(0,0,0,.08);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:476px;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .page h3{
+      font-family:var(--serif);
+      font-size:36px;
+      letter-spacing:-.06em;
+      line-height:1.12;
+      margin:0;
+    }
+    .page-img{
+      height:220px;
+      background-size:cover;
+      background-position:center;
+      margin:22px 0;
+      filter:saturate(.95);
+    }
+    .page p{line-height:1.85;color:#646464;margin:0}
+    .flipbook-foot{
+      padding:18px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-top:1px solid var(--line);
+      gap:16px;
+    }
+
+    /* Editorial columns */
+    .columns-section{
+      background:linear-gradient(180deg,var(--ivory) 0%,#F1EEE6 100%);
+    }
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:32px;
+      margin-bottom:58px;
+    }
+    .section-head p{
+      max-width:450px;
+      line-height:1.85;
+      color:#666;
+      margin:0;
+    }
+    .editorial-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+    .editorial-col{
+      padding:34px 30px 34px;
+      border-right:1px solid var(--line);
+      min-width:0;
+    }
+    .editorial-col:last-child{border-right:0}
+    .col-kicker{
+      color:var(--blue);
+      letter-spacing:.16em;
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .editorial-col h3{
+      font-family:var(--serif);
+      font-size:34px;
+      letter-spacing:-.055em;
+      line-height:1.08;
+      margin:15px 0 12px;
+    }
+    .editorial-col > p{
+      color:#666;
+      line-height:1.72;
+      min-height:52px;
+      margin:0 0 30px;
+    }
+    .feature-card{
+      background:#fff;
+      border:1px solid rgba(32,32,32,.12);
+      transition:.35s var(--ease);
+      box-shadow:0 0 0 rgba(0,0,0,0);
+    }
+    .feature-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--soft-shadow);
+    }
+    .feature-card .img{
+      height:286px;
+      background-size:cover;
+      background-position:center;
+    }
+    .feature-card .body{
+      padding:24px;
+    }
+    .tag{
+      font-size:11px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:#777;
+      font-weight:900;
+    }
+    .feature-card h4{
+      font-family:var(--serif);
+      font-size:25px;
+      letter-spacing:-.045em;
+      line-height:1.28;
+      margin:10px 0 12px;
+    }
+    .feature-card p{
+      color:#666;
+      line-height:1.75;
+      margin:0 0 18px;
+      font-size:14px;
+    }
+    .mini-list{
+      margin:20px 0 30px;
+      border-top:1px solid rgba(32,32,32,.28);
+    }
+    .mini-list a{
+      display:block;
+      padding:16px 2px;
+      border-bottom:1px solid rgba(32,32,32,.09);
+      font-weight:800;
+      line-height:1.45;
+      transition:.25s;
+    }
+    .mini-list a:hover{color:var(--blue);padding-left:8px}
+
+    /* Panels */
+    .image-panels{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      min-height:560px;
+    }
+    .panel{
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-end;
+      padding:56px;
+      color:white;
+      isolation:isolate;
+    }
+    .panel:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      transition:transform .8s var(--ease);
+      z-index:-2;
+    }
+    .panel.buy:before{background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=85')}
+    .panel.sell:before{background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1500&q=85')}
+    .panel:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.62));
+      z-index:-1;
+    }
+    .panel:hover:before{transform:scale(1.06)}
+    .panel-content .num{
+      letter-spacing:.18em;
+      font-size:12px;
+      font-weight:900;
+      opacity:.86;
+    }
+    .panel h2{
+      font-family:var(--serif);
+      font-size:clamp(44px,5.5vw,82px);
+      letter-spacing:-.07em;
+      line-height:1.02;
+      margin:14px 0 18px;
+    }
+
+    /* About */
+    .about-grid{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:90px;
+      align-items:start;
+    }
+    .about-copy{
+      font-size:18px;
+      line-height:2.05;
+      color:#555;
+      padding-top:22px;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:36px;
+      margin-top:56px;
+    }
+    .stat{
+      border-top:2px solid var(--charcoal);
+      padding-top:20px;
+    }
+    .stat span{
+      display:block;
+      letter-spacing:.16em;
+      font-size:12px;
+      color:#777;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .stat strong{
+      font-family:var(--serif);
+      color:var(--blue);
+      font-size:72px;
+      line-height:1;
+      font-weight:700;
+    }
+
+    /* Commercial */
+    .commercial{
+      background:#fff;
+    }
+    .property-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:28px;
+    }
+    .property-card{
+      background:var(--ivory);
+      border:1px solid rgba(32,32,32,.12);
+      overflow:hidden;
+      transition:.35s var(--ease);
+    }
+    .property-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--soft-shadow);
+    }
+    .property-img{
+      height:300px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+    .property-img .badge{
+      position:absolute;
+      top:18px;
+      left:18px;
+      background:var(--navy);
+      color:white;
+      border-radius:999px;
+      padding:8px 13px;
+      font-size:12px;
+      font-weight:900;
+    }
+    .property-body{padding:24px}
+    .price{
+      color:var(--blue);
+      font-family:var(--serif);
+      font-size:30px;
+      font-weight:800;
+      letter-spacing:-.04em;
+      margin-bottom:8px;
+    }
+    .property-body h3{
+      font-family:var(--serif);
+      font-size:25px;
+      letter-spacing:-.045em;
+      margin:0 0 10px;
+    }
+    .property-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 16px;
+      color:#666;
+      margin:18px 0 22px;
+      font-size:14px;
+    }
+    .property-meta span{display:flex;gap:7px;align-items:center}
+
+    /* Agents */
+    .agents-layout{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:48px;
+      align-items:end;
+      margin-bottom:46px;
+    }
+    .agents-note{
+      line-height:1.9;
+      color:#555;
+      font-size:18px;
+    }
+    .agent-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:20px;
+    }
+    .agent-card{
+      background:#fff;
+      border:1px solid rgba(32,32,32,.12);
+      transition:.32s var(--ease);
+      overflow:hidden;
+    }
+    .agent-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--soft-shadow);
+    }
+    .agent-photo{
+      height:260px;
+      background:#eee;
+      background-size:cover;
+      background-position:center top;
+    }
+    .agent-body{
+      padding:19px;
+    }
+    .agent-body h3{
+      margin:0;
+      font-size:19px;
+      letter-spacing:-.04em;
+    }
+    .agent-body h3 span{
+      display:block;
+      font-size:13px;
+      font-weight:700;
+      color:#555;
+      letter-spacing:0;
+      margin-top:2px;
+    }
+    .role{
+      margin:8px 0 18px;
+      color:#777;
+      letter-spacing:.12em;
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .agent-links{
+      display:grid;
+      gap:9px;
+      font-size:13px;
+      font-weight:800;
+    }
+    .agent-links a{display:flex;gap:9px;align-items:center}
+    .agent-links a:hover{color:var(--blue)}
+
+    /* Consultation */
+    .consult{
+      border-top:1px solid var(--line);
+      background:linear-gradient(180deg,#F1EEE6,var(--ivory));
+    }
+    .consult-grid{
+      display:grid;
+      grid-template-columns:.75fr 1.25fr;
+      gap:90px;
+    }
+    .contact-list{
+      display:grid;
+      gap:28px;
+      margin-top:44px;
+    }
+    .contact-item small{
+      display:block;
+      letter-spacing:.16em;
+      font-size:12px;
+      color:#777;
+      font-weight:900;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .contact-item strong,.contact-item a{
+      font-size:20px;
+      line-height:1.55;
+      font-weight:900;
+      border-bottom:1px solid rgba(23,105,186,.45);
+      display:inline;
+    }
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+    .field.full{grid-column:1/-1}
+    label{
+      display:block;
+      font-size:13px;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+    input,select,textarea{
+      width:100%;
+      border:1px solid rgba(32,32,32,.12);
+      background:#fff;
+      min-height:58px;
+      padding:0 18px;
+      outline:none;
+      transition:.25s;
+      color:var(--charcoal);
+    }
+    textarea{
+      min-height:170px;
+      padding:16px 18px;
+      resize:vertical;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--blue);
+      box-shadow:0 0 0 4px rgba(23,105,186,.08);
+    }
+    .consent{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      color:#666;
+      font-size:14px;
+      line-height:1.6;
+    }
+    .consent input{width:18px;height:18px;min-height:auto;margin-top:3px}
+    .form-actions{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-top:24px;
+    }
+    .form-message{
+      font-weight:800;
+      color:var(--blue);
+      min-height:22px;
+    }
+
+    /* Archive */
+    .archive{
+      background:var(--navy);
+      color:white;
+      padding:104px 0;
+    }
+    .archive .section-head p{color:rgba(255,255,255,.72)}
+    .archive .eyebrow{color:#8fc4ff}
+    .archive .eyebrow:before{background:#8fc4ff}
+    .archive-grid{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:14px;
+    }
+    .archive-card{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      padding:16px;
+      min-height:190px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      transition:.32s var(--ease);
+    }
+    .archive-card:hover{background:rgba(255,255,255,.14);transform:translateY(-5px)}
+    .archive-card strong{
+      font-family:var(--serif);
+      font-size:42px;
+      line-height:1;
+    }
+    .archive-card span{
+      font-size:12px;
+      color:rgba(255,255,255,.68);
+      line-height:1.6;
+    }
+
+    /* Footer */
+    .site-footer{
+      background:var(--navy);
+      color:white;
+      padding:110px 0 32px;
+      position:relative;
+      overflow:hidden;
+    }
+    .footer-cta{
+      max-width:700px;
+      margin-bottom:70px;
+    }
+    .footer-cta small{
+      letter-spacing:.18em;
+      color:rgba(255,255,255,.58);
+      font-weight:900;
+    }
+    .footer-cta h2{
+      font-family:var(--serif);
+      font-size:clamp(46px,7vw,92px);
+      letter-spacing:-.07em;
+      line-height:1.12;
+      margin:22px 0 28px;
+    }
+    .footer-main{
+      border-top:1px solid rgba(255,255,255,.16);
+      padding-top:54px;
+      display:grid;
+      grid-template-columns:1.25fr .8fr .9fr .9fr 1.15fr;
+      gap:44px;
+      position:relative;
+      z-index:2;
+    }
+    .footer-logo{
+      background:white;
+      color:var(--blue);
+      margin-bottom:22px;
+    }
+    .footer-col h4{
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:12px;
+      color:rgba(255,255,255,.58);
+      margin:0 0 18px;
+    }
+    .footer-col a,.footer-col p{
+      display:block;
+      color:rgba(255,255,255,.82);
+      margin:0 0 12px;
+      line-height:1.65;
+      font-weight:600;
+    }
+    .footer-col a:hover{color:#fff;text-decoration:underline}
+    .newsletter{
+      display:flex;
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:14px;
+    }
+    .newsletter input{
+      background:transparent;
+      border:0;
+      color:white;
+      min-height:48px;
+    }
+    .newsletter input::placeholder{color:rgba(255,255,255,.52)}
+    .newsletter button{
+      width:54px;
+      border:0;
+      background:var(--blue);
+      color:white;
+    }
+    .socials{
+      display:flex;
+      gap:10px;
+      margin-top:18px;
+    }
+    .socials a{
+      width:38px;height:38px;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      margin:0;
+    }
+    .footer-wordmark{
+      position:absolute;
+      left:36px;
+      bottom:54px;
+      font-size:9.2vw;
+      font-weight:900;
+      color:rgba(255,255,255,.04);
+      white-space:nowrap;
+      letter-spacing:-.08em;
+      z-index:1;
+      pointer-events:none;
+    }
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.13);
+      margin-top:72px;
+      padding-top:24px;
+      display:flex;
+      justify-content:space-between;
+      color:rgba(255,255,255,.65);
+      font-size:13px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Mobile nav */
+    .mobile-panel{
+      position:fixed;
+      inset:0 0 0 auto;
+      width:min(420px,100%);
+      background:var(--ivory);
+      z-index:1900;
+      transform:translateX(100%);
+      transition:.45s var(--ease);
+      box-shadow:-24px 0 70px rgba(0,0,0,.18);
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+    }
+    .mobile-panel.open{transform:translateX(0)}
+    .mobile-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:34px;
+    }
+    .mobile-nav{
+      display:grid;
+      gap:4px;
+      font-size:22px;
+      font-family:var(--serif);
+      font-weight:800;
+      letter-spacing:-.05em;
+    }
+    .mobile-nav a{
+      padding:15px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .mobile-contact{
+      margin-top:auto;
+      display:grid;
+      gap:12px;
+    }
+    .backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.28);
+      z-index:1800;
+      display:none;
+    }
+    .backdrop.open{display:block}
+
+    @media(max-width:1240px){
+      .main-nav{display:none}
+      .hamburger{display:grid}
+      .brand-meta{display:none}
+      .contact-mini{display:none}
+      .agent-grid{grid-template-columns:repeat(4,1fr)}
+      .archive-grid{grid-template-columns:repeat(4,1fr)}
+      .footer-main{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:980px){
+      .container{width:min(100% - 34px,760px)}
+      .section{padding:82px 0}
+      .topbar{display:none}
+      .header-main{height:74px}
+      .logo{width:64px;height:64px;font-size:8px}
+      .newspaper-top{grid-template-columns:1fr;text-align:center}
+      .newspaper-top span:last-child{text-align:center}
+      .masthead-info{grid-template-columns:1fr;text-align:center}
+      .masthead-info span:nth-child(2),.masthead-info span:nth-child(3){text-align:center}
+      .hero-stage{min-height:410px}
+      .coverflow{height:350px}
+      .issue-cover{width:220px;height:292px;border-width:8px}
+      .issue-no{font-size:58px}
+      .issue-title{font-size:25px}
+      .hero-controls{grid-template-columns:1fr;justify-items:center;text-align:center}
+      .progress-wrap{justify-self:center;min-width:min(330px,100%)}
+      .section-head{display:block}
+      .section-head p{margin-top:22px}
+      .editorial-grid{grid-template-columns:1fr;border-bottom:0}
+      .editorial-col{border-right:0;border-bottom:1px solid var(--line);padding:32px 0}
+      .image-panels{grid-template-columns:1fr}
+      .panel{min-height:430px;padding:34px}
+      .about-grid,.consult-grid,.agents-layout{grid-template-columns:1fr;gap:42px}
+      .stats{gap:18px}
+      .property-grid{grid-template-columns:1fr}
+      .agent-grid{grid-template-columns:repeat(2,1fr)}
+      .archive-grid{grid-template-columns:repeat(2,1fr)}
+      .flip-pages{grid-template-columns:1fr;max-height:70vh;overflow:auto}
+      .page{min-height:420px}
+      .footer-main{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:640px){
+      .container{width:calc(100% - 28px)}
+      .header-actions .btn.primary{display:none}
+      .display,.section-title{letter-spacing:-.07em}
+      .masthead h1{font-size:25vw}
+      .hero{padding-bottom:46px}
+      .slider-actions{flex-wrap:wrap}
+      .round-btn{width:46px;height:46px}
+      .issue-cover{width:188px;height:250px}
+      .issue-bottom{display:none}
+      .issue-title{font-size:21px}
+      .feature-card .img,.property-img{height:230px}
+      .stats{grid-template-columns:1fr}
+      .stat strong{font-size:60px}
+      .agent-grid{grid-template-columns:1fr}
+      .agent-photo{height:340px}
+      .form-grid{grid-template-columns:1fr}
+      .footer-main{grid-template-columns:1fr}
+      .footer-bottom{display:grid;gap:12px}
+      .footer-wordmark{font-size:18vw}
+      .archive-grid{grid-template-columns:1fr}
+      .modal{padding:12px}
+      .flipbook-head,.flipbook-foot{padding:14px}
+      .flip-pages{padding:14px}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container">
+        <span>버지니아 · 메릴랜드 · 워싱턴 D.C. 한인 부동산</span>
+        <span>K@DWELLWASHINGTON.COM</span>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <a href="#home" class="brand" aria-label="The Schneider Team Home">
+          <div class="logo">THE<br>SCHNEIDER<br>TEAM</div>
+          <div class="brand-meta">
+            <strong>The Schneider Team</strong>
+            <span>Korean Real Estate Journal</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <a href="#home" class="active">홈</a>
+          <a href="#seminars">부동산 세미나</a>
+          <a href="#news">부동산 생생 정보</a>
+          <a href="#care">내집관리</a>
+          <a href="#buying">주거용 부동산</a>
+          <a href="#commercial">상업용 부동산</a>
+          <a href="#agents">에이전트 소개</a>
+          <a href="#consult">상담 문의</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="searchOpen" aria-label="검색 열기"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <a class="contact-mini" href="tel:7039285990"><i class="fa-solid fa-phone"></i> 703-928-5990</a>
+          <a href="#consult" class="btn primary">상담 문의</a>
+          <button class="icon-btn hamburger" id="mobileOpen" aria-label="모바일 메뉴 열기"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="mobile-panel" id="mobilePanel" aria-label="모바일 메뉴">
+    <div class="mobile-head">
+      <div class="logo">THE<br>SCHNEIDER<br>TEAM</div>
+      <button class="icon-btn" id="mobileClose" aria-label="모바일 메뉴 닫기"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#home">홈</a>
+      <a href="#seminars">부동산 세미나</a>
+      <a href="#news">부동산 생생 정보</a>
+      <a href="#care">내집관리</a>
+      <a href="#buying">주거용 부동산</a>
+      <a href="#commercial">상업용 부동산</a>
+      <a href="#agents">에이전트 소개</a>
+      <a href="#consult">상담 문의</a>
+    </nav>
+    <div class="mobile-contact">
+      <a class="btn primary" href="#consult">상담 문의</a>
+      <a class="btn" href="tel:7039285990"><i class="fa-solid fa-phone"></i> 703-928-5990</a>
+    </div>
+  </aside>
+
+  <div class="search-overlay" id="searchOverlay">
+    <button class="icon-btn close-search" id="searchClose" aria-label="검색 닫기"><i class="fa-solid fa-xmark"></i></button>
+    <div class="search-box">
+      <h2>무엇을 찾고 계신가요?</h2>
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="search" placeholder="세미나, 내집관리, 상업용 부동산..." autocomplete="off">
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="newspaper-top">
+          <span>부동산 정보 소식지</span>
+          <span>Washington Metro Korean Real Estate</span>
+          <span>Vol. 96 · 무료 배포</span>
+        </div>
+
+        <div class="masthead">
+          <h1>내집장만</h1>
+        </div>
+
+        <div class="masthead-info">
+          <span>부동산 관련 유용하고 실용적인 정보를 담은 디지털 신문입니다.</span>
+          <span>한인 커뮤니티를 위한 월간 프리미엄 부동산 저널</span>
+          <span>발행 · The Schneider Team</span>
+        </div>
+
+        <div class="hero-stage">
+          <div class="coverflow" id="coverflow" aria-label="디지털 신문 커버 슬라이드"></div>
+        </div>
+
+        <div class="hero-controls">
+          <div class="now-reading">
+            <div class="label">NOW READING</div>
+            <strong id="nowVol">VOL. 96</strong>
+          </div>
+          <div class="slider-actions">
+            <button class="round-btn" id="prevIssue" aria-label="이전 호"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="btn primary" id="openFlipbook">이번 호 보기 <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="round-btn" id="nextIssue" aria-label="다음 호"><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="round-btn" id="pauseSlider" aria-label="자동재생 일시정지"><i class="fa-solid fa-pause"></i></button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-line"><i id="progressBar"></i></div>
+            <span class="issue-count" id="issueCount">01 / 07</span>
+            <a href="#archive" class="btn">지난 호 보기 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section columns-section" id="seminars">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Columns · 연재</span>
+            <h2 class="section-title">소식과 칼럼</h2>
+          </div>
+          <p>검증된 안내와 커뮤니티 소식을 신문형 레이아웃으로 정리했습니다. 아래 게시물은 WordPress 편집을 위한 데모 콘텐츠입니다.</p>
+        </div>
+
+        <div class="editorial-grid">
+          <article class="editorial-col">
+            <div class="col-kicker">01 — Seminars</div>
+            <h3>부동산 세미나</h3>
+            <p>첫 주택 구매, 융자, 보험, 세금까지 한 번에 정리하는 오프라인 강의.</p>
+            <div class="feature-card">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85')"></div>
+              <div class="body">
+                <div class="tag">Seminar · Demo</div>
+                <h4>첫 집 마련 세미나 안내</h4>
+                <p>전문가와 함께 주택 구매 과정을 차분하게 준비하는 커뮤니티 세미나입니다.</p>
+                <a href="#consult" class="btn">신청하기 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="mini-list">
+              <a href="#consult">융자 사전승인 체크리스트</a>
+              <a href="#consult">계약 전 꼭 확인할 항목</a>
+            </div>
+            <a href="#consult" class="btn">더보기 <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="editorial-col" id="news">
+            <div class="col-kicker">02 — Real Estate News</div>
+            <h3>부동산 생생 정보</h3>
+            <p>워싱턴 메트로 지역 주거 시장과 투자 관점을 쉽게 읽는 짧은 브리핑.</p>
+            <div class="feature-card">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=85')"></div>
+              <div class="body">
+                <div class="tag">Market · Placeholder</div>
+                <h4>주택 오퍼 전략 핵심 포인트</h4>
+                <p>경쟁 시장에서 조건, 일정, 가격을 균형 있게 설계하는 기본 전략입니다.</p>
+                <a href="#consult" class="btn">자세히 읽기 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="mini-list">
+              <a href="#consult">거래 전 점검해야 할 비용</a>
+              <a href="#consult">지역별 생활권 비교 가이드</a>
+            </div>
+            <a href="#archive" class="btn">더보기 <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="editorial-col" id="care">
+            <div class="col-kicker">03 — Home Care</div>
+            <h3>내집관리</h3>
+            <p>집을 오래 건강하게 유지하기 위한 계절별 관리와 수리 팁.</p>
+            <div class="feature-card">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?auto=format&fit=crop&w=900&q=85')"></div>
+              <div class="body">
+                <div class="tag">Home Care · Demo</div>
+                <h4>겨울 전 외부 실링 점검</h4>
+                <p>창문, 문틀, 욕실 주변 코킹 상태를 점검해 누수와 열손실을 줄입니다.</p>
+                <a href="#consult" class="btn">자세히 읽기 <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="mini-list">
+              <a href="#consult">HVAC 필터 교체 주기</a>
+              <a href="#consult">지하실 습기 관리 요령</a>
+            </div>
+            <a href="#archive" class="btn">더보기 <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="image-panels" id="buying">
+      <a class="panel buy" href="#consult">
+        <div class="panel-content">
+          <div class="num">01 — BUYING</div>
+          <h2>집을 사실 때</h2>
+          <span class="btn light">상담 신청 <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a class="panel sell" href="#consult">
+        <div class="panel-content">
+          <div class="num">02 — SELLING</div>
+          <h2>집을 파실 때</h2>
+          <span class="btn light">상담 신청 <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="eyebrow">About</span>
+            <h2 class="display">The<br>Schneider<br>Team</h2>
+          </div>
+          <div class="about-copy">
+            <p>저희 슈나이더팀은 고객의 이익과 미래를 우선으로 생각하는 한인 부동산팀입니다. 주거용 부동산, 상업용 부동산, 투자 상담까지 지역 경험과 세심한 프로세스로 함께합니다.</p>
+            <p>복잡한 의사결정은 명확하게, 중요한 순간은 신속하게 안내하며 고객이 만족하실 때까지 최선을 다하겠습니다.</p>
+            <div class="stats">
+              <div class="stat">
+                <span>Years in Business</span>
+                <strong>12</strong>
+              </div>
+              <div class="stat">
+                <span>Agents</span>
+                <strong>11</strong>
+              </div>
+              <div class="stat">
+                <span>내집장만 발행</span>
+                <strong>96</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section commercial" id="commercial">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Commercial</span>
+            <h2 class="section-title">상업용 부동산</h2>
+          </div>
+          <p>투자, 리테일, 오피스, 개발 부지 등 상업용 부동산 상담을 위한 샘플 카드입니다.</p>
+        </div>
+
+        <div class="property-grid">
+          <article class="property-card">
+            <div class="property-img" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85')">
+              <span class="badge">For Lease</span>
+            </div>
+            <div class="property-body">
+              <div class="price">$38 / SF</div>
+              <h3>Tysons Corner Office Suite</h3>
+              <p class="muted">Tysons, VA</p>
+              <div class="property-meta">
+                <span><i class="fa-regular fa-building"></i> 4,800 SF</span>
+                <span><i class="fa-solid fa-car"></i> Parking</span>
+                <span><i class="fa-solid fa-train-subway"></i> Metro Access</span>
+              </div>
+              <a href="#consult" class="btn">문의하기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="property-card">
+            <div class="property-img" style="background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85')">
+              <span class="badge">Investment</span>
+            </div>
+            <div class="property-body">
+              <div class="price">$1.85M</div>
+              <h3>Fairfax Retail Condo</h3>
+              <p class="muted">Fairfax, VA</p>
+              <div class="property-meta">
+                <span><i class="fa-regular fa-square"></i> 3,200 SF</span>
+                <span><i class="fa-solid fa-chart-line"></i> NNN</span>
+                <span><i class="fa-solid fa-location-dot"></i> Prime Location</span>
+              </div>
+              <a href="#consult" class="btn">문의하기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="property-card">
+            <div class="property-img" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=85')">
+              <span class="badge">Development</span>
+            </div>
+            <div class="property-body">
+              <div class="price">Call for Price</div>
+              <h3>Mixed-Use Development Site</h3>
+              <p class="muted">Rockville, MD</p>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-ruler-combined"></i> 1.6 Acres</span>
+                <span><i class="fa-solid fa-road"></i> Main Road</span>
+                <span><i class="fa-solid fa-city"></i> Zoning Review</span>
+              </div>
+              <a href="#consult" class="btn">문의하기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Digital Archive</span>
+            <h2 class="section-title">내집장만 지난 호</h2>
+          </div>
+          <p>WordPress 관리자에서 PDF와 표지를 교체할 수 있는 디지털 아카이브 영역입니다.</p>
+        </div>
+        <div class="archive-grid" id="archiveGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="agents-layout">
+          <div>
+            <span class="eyebrow">Meet Our Agents</span>
+            <h2 class="section-title">에이전트 소개</h2>
+          </div>
+          <div class="agents-note">
+            버지니아 · 메릴랜드 · 워싱턴 D.C. 한인 부동산 전문가들이 직접 상담해 드립니다.
+            <br><a href="#consult" class="btn" style="margin-top:22px">전체 에이전트 보기 <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="agent-grid">
+          <article class="agent-card">
+            <div class="agent-photo" style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg')"></div>
+            <div class="agent-body">
+              <h3>“K” Kyung Ho Soung <span>경호 성</span></h3>
+              <div class="role">President · CEO · Realtor</div>
+              <div class="agent-links">
+                <a href="tel:7039285990"><i class="fa-solid fa-phone"></i> 703-928-5990</a>
+                <a href="mailto:k@dwellwashington.com"><i class="fa-regular fa-envelope"></i> 이메일</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <div class="agent-photo" style="background-image:url('https://randomuser.me/api/portraits/women/44.jpg')"></div>
+            <div class="agent-body">
+              <h3>Juliet Lee <span>줄리엣 리</span></h3>
+              <div class="role">Team Leader · Realtor</div>
+              <div class="agent-links">
+                <a href="tel:7033032737"><i class="fa-solid fa-phone"></i> 703-303-2737</a>
+                <a href="mailto:k@dwellwashington.com"><i class="fa-regular fa-envelope"></i> 이메일</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <div class="agent-photo" style="background-image:url('https://randomuser.me/api/portraits/men/46.jpg')"></div>
+            <div class="agent-body">
+              <h3>Sam Kang <span>강상구</span></h3>
+              <div class="role">Agent · Realtor</div>
+              <div class="agent-links">
+                <a href="tel:5713146222"><i class="fa-solid fa-phone"></i> 571-314-6222</a>
+                <a href="mailto:k@dwellwashington.com"><i class="fa-regular fa-envelope"></i> 이메일</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <div class="agent-photo" style="background-image:url('https://randomuser.me/api/portraits/women/68.jpg')"></div>
+            <div class="agent-body">
+              <h3>Sarah Lee <span>이수경</span></h3>
+              <div class="role">Agent · Realtor</div>
+              <div class="agent-links">
+                <a href="tel:4109797077"><i class="fa-solid fa-phone"></i> 410-979-7077</a>
+                <a href="mailto:k@dwellwashington.com"><i class="fa-regular fa-envelope"></i> 이메일</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <div class="agent-photo" style="background-image:url('https://randomuser.me/api/portraits/women/65.jpg')"></div>
+            <div class="agent-body">
+              <h3>Julie Park <span>박주연</span></h3>
+              <div class="role">Agent · Realtor</div>
+              <div class="agent-links">
+                <a href="tel:7039656844"><i class="fa-solid fa-phone"></i> 703-965-6844</a>
+                <a href="mailto:k@dwellwashington.com"><i class="fa-regular fa-envelope"></i> 이메일</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section consult" id="consult">
+      <div class="container">
+        <div class="consult-grid">
+          <div>
+            <span class="eyebrow">Let's Chat About Your Goals</span>
+            <h2 class="section-title">상담 문의</h2>
+            <div class="contact-list">
+              <div class="contact-item">
+                <small><i class="fa-solid fa-location-dot"></i> Address</small>
+                <strong>7925 Jones Branch Dr #4275<br>McLean, VA 22102</strong>
+              </div>
+              <div class="contact-item">
+                <small><i class="fa-regular fa-envelope"></i> Email Us</small>
+                <a href="mailto:k@dwellwashington.com">k@dwellwashington.com</a>
+              </div>
+              <div class="contact-item">
+                <small><i class="fa-solid fa-phone"></i> Call Us</small>
+                <a href="tel:7039285990">703-928-5990</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="consultForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">이름 *</label>
+                <input id="name" name="name" type="text" required>
+              </div>
+              <div class="field">
+                <label for="phone">전화번호</label>
+                <input id="phone" name="phone" type="tel">
+              </div>
+              <div class="field full">
+                <label for="email">이메일 *</label>
+                <input id="email" name="email" type="email" required>
+              </div>
+              <div class="field full">
+                <label for="subject">문의 종류</label>
+                <select id="subject" name="subject">
+                  <option>집 구매 (Buying)</option>
+                  <option>집 판매 (Selling)</option>
+                  <option>상업용 부동산</option>
+                  <option>부동산 세미나</option>
+                  <option>기타 문의</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="message">문의 내용 *</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <div class="field full">
+                <label class="consent">
+                  <input id="privacy" type="checkbox" required>
+                  <span>개인정보 수집 및 상담 연락에 동의합니다. 제출된 정보는 상담 목적 외 사용하지 않습니다.</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">보내기 <i class="fa-solid fa-arrow-right"></i></button>
+              <span class="form-message" id="formMessage">* 필수 항목</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <small>THE SCHNEIDER TEAM</small>
+        <h2>고객이 만족하실 때까지 항상 최선을 다하겠습니다</h2>
+        <a href="#consult" class="btn light">상담 문의 <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="tel:7039285990" class="btn light"><i class="fa-solid fa-phone"></i> 703-928-5990</a>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-col">
+          <div class="logo footer-logo">THE<br>SCHNEIDER<br>TEAM</div>
+          <p>Realty One Group Capital</p>
+          <p>7925 Jones Branch Dr #4275<br>McLean, VA 22102</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <a href="#archive">소식지</a>
+          <a href="#seminars">부동산 세미나</a>
+          <a href="#news">생생 정보</a>
+          <a href="#care">내집관리</a>
+          <a href="#agents">에이전트</a>
+          <a href="#consult">상담 문의</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:7039285990">703-928-5990</a>
+          <a href="mailto:k@dwellwashington.com">k@dwellwashington.com</a>
+          <a href="#home">Facebook <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <div class="socials">
+            <a href="#home" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#home" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#home" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Review</h4>
+          <a href="#home">슬라이드쇼 샘플</a>
+          <a href="#archive">내집장만 전체 호</a>
+          <a href="#home">Privacy Policy</a>
+          <a href="#home">Sitemap</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>월간 내집장만 소식을 이메일로 받아보세요.</p>
+          <form class="newsletter" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Email address" required>
+            <button aria-label="뉴스레터 구독"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p id="newsletterMsg" style="margin-top:12px;color:rgba(255,255,255,.75)"></p>
+        </div>
+      </div>
+
+      <div class="footer-wordmark">THE SCHNEIDER TEAM</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Schneider Team. All rights reserved. Developed by Zannatul.</span>
+        <span>버지니아 · 메릴랜드 · 워싱턴 D.C.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="flipModal" aria-label="PDF 플립북 미리보기">
+    <div class="flipbook">
+      <div class="flipbook-head">
+        <strong id="flipTitle">내집장만 VOL. 96</strong>
+        <button class="icon-btn" id="closeFlip" aria-label="플립북 닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flip-pages" id="flipPages"></div>
+      <div class="flipbook-foot">
+        <button class="btn" id="flipPrev"><i class="fa-solid fa-chevron-left"></i> 이전 페이지</button>
+        <span id="flipPageNum" class="muted">1 / 3</span>
+        <button class="btn primary" id="flipNext">다음 페이지 <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const issues = [
+      {vol:96, color:'#12365B', accent:'#FFE45C', title:'워싱턴 메트로 부동산 전문 소식지', month:'January', theme:'시장 전망'},
+      {vol:95, color:'#1769BA', accent:'#A5D8FF', title:'첫 주택 구매 체크리스트', month:'December', theme:'Buying'},
+      {vol:94, color:'#D9534F', accent:'#FFE45C', title:'연말 홈케어 가이드', month:'November', theme:'Home Care'},
+      {vol:93, color:'#1D4F91', accent:'#FFFFFF', title:'오퍼 전략과 협상', month:'October', theme:'Negotiation'},
+      {vol:92, color:'#F2A654', accent:'#FFFFFF', title:'상업용 부동산 입문', month:'September', theme:'Commercial'},
+      {vol:91, color:'#DD5B67', accent:'#FFE45C', title:'판매 전 준비사항', month:'August', theme:'Selling'},
+      {vol:90, color:'#34A895', accent:'#FFFFFF', title:'지역별 생활권 리포트', month:'July', theme:'Community'}
+    ];
+
+    let current = 0;
+    let paused = false;
+    let timer;
+    const coverflow = document.getElementById('coverflow');
+    const nowVol = document.getElementById('nowVol');
+    const issueCount = document.getElementById('issueCount');
+    const progressBar = document.getElementById('progressBar');
+
+    function createCover(issue, index){
+      const cover = document.createElement('div');
+      cover.className = 'issue-cover';
+      cover.dataset.index = index;
+      cover.innerHTML = `
+        <div class="issue-inner" style="background:
+          radial-gradient(circle at 20% 10%, rgba(255,255,255,.25), transparent 28%),
+          linear-gradient(135deg, ${issue.color}, ${shade(issue.color,-22)});">
+          <div class="issue-label">
+            <small style="background:${issue.accent}">THE SCHNEIDER TEAM</small>
+            <div class="issue-no">${issue.vol}</div>
+          </div>
+          <div>
+            <div class="issue-title"><em>${issue.month} 2026 · ${issue.theme}</em>${issue.title}</div>
+          </div>
+          <div class="issue-bottom">
+            <span><b>02</b>세미나</span>
+            <span><b>11</b>시장정보</span>
+            <span><b>24</b>내집관리</span>
+          </div>
+        </div>
+      `;
+      cover.addEventListener('click', () => {
+        current = index;
+        updateCovers();
+        openFlipbook();
+      });
+      coverflow.appendChild(cover);
+    }
+
+    function shade(hex, percent){
+      hex = hex.replace('#','');
+      const num = parseInt(hex,16);
+      let r = (num >> 16) + percent;
+      let g = (num >> 8 & 0x00FF) + percent;
+      let b = (num & 0x0000FF) + percent;
+      r = Math.max(Math.min(255,r),0);
+      g = Math.max(Math.min(255,g),0);
+      b = Math.max(Math.min(255,b),0);
+      return '#' + (b | (g << 8) | (r << 16)).toString(16).padStart(6,'0');
+    }
+
+    issues.forEach(createCover);
+
+    function updateCovers(){
+      const covers = [...document.querySelectorAll('.issue-cover')];
+      covers.forEach((cover, i) => {
+        let offset = i - current;
+        if(offset > issues.length/2) offset -= issues.length;
+        if(offset < -issues.length/2) offset += issues.length;
+
+        const abs = Math.abs(offset);
+        const x = offset * 215;
+        const scale = offset === 0 ? 1.14 : Math.max(.62, 1 - abs * .16);
+        const rotate = offset * -7;
+        const z = 30 - abs;
+        const opacity = abs > 3 ? 0 : (offset === 0 ? 1 : .78 - abs * .08);
+        const blur = abs > 2 ? 2 : 0;
+
+        cover.classList.toggle('active', offset === 0);
+        cover.style.zIndex = z;
+        cover.style.opacity = opacity;
+        cover.style.filter = `blur(${blur}px) saturate(${offset === 0 ? 1.05 : .9})`;
+        cover.style.transform = `translate(calc(-50% + ${x}px), -50%) scale(${scale}) rotateY(${rotate}deg)`;
+      });
+
+      nowVol.textContent = `VOL. ${issues[current].vol}`;
+      issueCount.textContent = `${String(current + 1).padStart(2,'0')} / ${String(issues.length).padStart(2,'0')}`;
+      progressBar.style.width = `${((current + 1) / issues.length) * 100}%`;
+    }
+
+    function nextIssue(){
+      current = (current + 1) % issues.length;
+      updateCovers();
+    }
+
+    function prevIssue(){
+      current = (current - 1 + issues.length) % issues.length;
+      updateCovers();
+    }
+
+    document.getElementById('nextIssue').addEventListener('click', nextIssue);
+    document.getElementById('prevIssue').addEventListener('click', prevIssue);
+    document.getElementById('pauseSlider').addEventListener('click', (e) => {
+      paused = !paused;
+      e.currentTarget.innerHTML = paused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+    });
+
+    function startTimer(){
+      timer = setInterval(() => {
+        if(!paused) nextIssue();
+      }, 4300);
+    }
+
+    updateCovers();
+    startTimer();
+
+    /* Touch swipe */
+    let startX = 0;
+    coverflow.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+    coverflow.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if(Math.abs(diff) > 40) diff > 0 ? nextIssue() : prevIssue();
+    });
+
+    /* Archive */
+    const archiveGrid = document.getElementById('archiveGrid');
+    issues.forEach((issue, i) => {
+      const card = document.createElement('button');
+      card.className = 'archive-card';
+      card.style.color = 'white';
+      card.style.textAlign = 'left';
+      card.style.cursor = 'pointer';
+      card.innerHTML = `<strong>${issue.vol}</strong><span>${issue.month} 2026<br>${issue.theme}<br>PDF Preview</span>`;
+      card.addEventListener('click', () => {
+        current = i;
+        updateCovers();
+        openFlipbook();
+      });
+      archiveGrid.appendChild(card);
+    });
+
+    /* Flipbook */
+    let flipPage = 0;
+    const flipModal = document.getElementById('flipModal');
+    const flipPages = document.getElementById('flipPages');
+    const flipPageNum = document.getElementById('flipPageNum');
+    const flipImages = [
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85'
+    ];
+
+    function renderFlipbook(){
+      const issue = issues[current];
+      document.getElementById('flipTitle').textContent = `내집장만 VOL. ${issue.vol}`;
+      const left = flipPage;
+      const right = Math.min(flipPage + 1, 5);
+      flipPages.innerHTML = [left,right].map((p, idx) => `
+        <article class="page">
+          <div>
+            <div class="tag">PDF Preview · Page ${p + 1}</div>
+            <h3>${idx === 0 ? issue.title : '프리미엄 부동산 가이드'}</h3>
+            <div class="page-img" style="background-image:url('${flipImages[(p + idx) % flipImages.length]}')"></div>
+            <p>이 영역은 실제 PDF 플립북 플러그인 또는 WordPress 블록으로 교체 가능한 미리보기입니다. 표지, 본문 이미지, 다운로드 링크를 관리자에서 편집할 수 있습니다.</p>
+          </div>
+          <span class="muted">The Schneider Team · Vol. ${issue.vol}</span>
+        </article>
+      `).join('');
+      flipPageNum.textContent = `${Math.floor(flipPage/2) + 1} / 3`;
+    }
+
+    function openFlipbook(){
+      flipPage = 0;
+      renderFlipbook();
+      flipModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFlipbook(){
+      flipModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('openFlipbook').addEventListener('click', openFlipbook);
+    document.getElementById('closeFlip').addEventListener('click', closeFlipbook);
+    flipModal.addEventListener('click', e => { if(e.target === flipModal) closeFlipbook(); });
+    document.getElementById('flipNext').addEventListener('click', () => {
+      flipPage = Math.min(4, flipPage + 2);
+      renderFlipbook();
+    });
+    document.getElementById('flipPrev').addEventListener('click', () => {
+      flipPage = Math.max(0, flipPage - 2);
+      renderFlipbook();
+    });
+
+    /* Mobile Menu */
+    const mobilePanel = document.getElementById('mobilePanel');
+    const backdrop = document.getElementById('backdrop');
+    function openMobile(){
+      mobilePanel.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobile(){
+      mobilePanel.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('mobileOpen').addEventListener('click', openMobile);
+    document.getElementById('mobileClose').addEventListener('click', closeMobile);
+    backdrop.addEventListener('click', closeMobile);
+    document.querySelectorAll('.mobile-nav a,.mobile-contact a').forEach(a => a.addEventListener('click', closeMobile));
+
+    /* Search */
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const data = [
+      ['부동산 세미나','첫 집 마련 세미나 및 융자 체크리스트','#seminars'],
+      ['부동산 생생 정보','오퍼 전략, 시장 동향, 지역별 생활권','#news'],
+      ['내집관리','계절별 홈케어와 수리 가이드','#care'],
+      ['상업용 부동산','오피스, 리테일, 투자 매물 상담','#commercial'],
+      ['에이전트 소개','The Schneider Team 전문가 프로필','#agents'],
+      ['상담 문의','구매, 판매, 투자 상담 요청','#consult']
+    ];
+
+    function renderSearch(q=''){
+      const filtered = data.filter(item => item.join(' ').toLowerCase().includes(q.toLowerCase()));
+      searchResults.innerHTML = filtered.map(item => `
+        <a href="${item[2]}" class="search-result">
+          <strong>${item[0]}</strong>
+          <span>${item[1]} <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      `).join('') || '<div class="search-result"><strong>검색 결과가 없습니다.</strong><span>다른 키워드를 입력해 주세요.</span></div>';
+      searchResults.querySelectorAll('a').forEach(a => a.addEventListener('click', closeSearch));
+    }
+    function openSearch(){
+      searchOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderSearch();
+      setTimeout(()=>searchInput.focus(),100);
+    }
+    function closeSearch(){
+      searchOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      searchInput.value = '';
+    }
+    document.getElementById('searchOpen').addEventListener('click', openSearch);
+    document.getElementById('searchClose').addEventListener('click', closeSearch);
+    searchInput.addEventListener('input', e => renderSearch(e.target.value));
+    searchOverlay.addEventListener('click', e => { if(e.target === searchOverlay) closeSearch(); });
+
+    /* Active nav on scroll */
+    const navLinks = document.querySelectorAll('.main-nav a');
+    const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let active = '#home';
+      sections.forEach(sec => {
+        if(window.scrollY >= sec.offsetTop - 160) active = '#' + sec.id;
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === active));
+    });
+
+    /* Forms */
+    document.getElementById('consultForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const msg = document.getElementById('formMessage');
+      if(!form.checkValidity()){
+        msg.textContent = '필수 항목을 확인해 주세요.';
+        msg.style.color = '#C94848';
+        form.reportValidity();
+        return;
+      }
+      msg.textContent = '문의가 접수되었습니다. 빠르게 연락드리겠습니다.';
+      msg.style.color = '#1769BA';
+      form.reset();
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail');
+      const msg = document.getElementById('newsletterMsg');
+      if(!email.checkValidity()){
+        msg.textContent = '올바른 이메일을 입력해 주세요.';
+        email.reportValidity();
+        return;
+      }
+      msg.textContent = '뉴스레터 구독이 완료되었습니다.';
+      e.currentTarget.reset();
+    });
+
+    /* Keyboard */
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape'){
+        closeSearch();
+        closeMobile();
+        closeFlipbook();
+      }
+      if(flipModal.classList.contains('open')){
+        if(e.key === 'ArrowRight') document.getElementById('flipNext').click();
+        if(e.key === 'ArrowLeft') document.getElementById('flipPrev').click();
+      }
+    });
+  </script>
+</body>
+</html>
